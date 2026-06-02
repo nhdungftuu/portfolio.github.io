@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Hoàng Dũng – Portfolio</title>
+
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --paper: #f5f0e8;
+      --gold: #c9a84c;
+      --gold-light: #e8d08a;
+      --cream: #faf7f2;
+      --muted: #7a7162;
+      --rule: #d6cebc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 999; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 180px;
+      opacity: .6;
+    }
+
+    /* ── HERO ── */
+    header {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 3rem 6vw 4rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    header::after {
+      content: '';
+      position: absolute; right: -10vw; top: -10vh;
+      width: 70vw; height: 70vw; max-width: 700px; max-height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #c9a84c22 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeDown .8s ease both;
+    }
+    .nav a { color: inherit; text-decoration: none; transition: color .2s; }
+    .nav a:hover { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; }
+
+    .hero-body {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 0 2rem;
+    }
+
+    .hero-label {
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.02em;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      max-width: 520px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #b8b0a0;
+      animation: fadeUp .9s .35s ease both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem;
+      animation: fadeUp .9s .5s ease both;
+    }
+    .stat-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-top: .3rem;
+    }
+
+    .hero-footer {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-size: .75rem; letter-spacing: .1em; color: var(--muted);
+      animation: fadeUp .9s .6s ease both;
+    }
+    .scroll-hint { display: flex; align-items: center; gap: .6rem; }
+    .scroll-line {
+      display: block; width: 40px; height: 1px;
+      background: var(--gold); animation: expandX 1.2s .8s ease both;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 6vw; }
+
+    .section-tag {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .rule { border: none; border-top: 1px solid var(--rule); margin: 0 6vw; }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--paper);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    @media (max-width: 700px) { #about { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .about-text p {
+      font-size: 1rem; line-height: 1.85; color: #4a4538; margin-bottom: 1rem;
+    }
+
+    .info-grid { display: flex; flex-direction: column; gap: 1.4rem; }
+    .info-item { display: flex; flex-direction: column; gap: .2rem; }
+    .info-item span:first-child {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    }
+    .info-item span:last-child { font-size: .95rem; color: var(--ink); }
+    .info-item a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .info-item a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── ACHIEVEMENTS ── */
+    #achievements { background: var(--cream); }
+
+    .ach-grid {
+      margin-top: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .ach-card {
+      background: var(--cream);
+      padding: 2rem;
+      position: relative;
+      transition: background .25s;
+    }
+    .ach-card:hover { background: var(--paper); }
+
+    .ach-card::before {
+      content: attr(data-num);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .5rem;
+      line-height: 1;
+    }
+
+    .ach-tag {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .5rem;
+    }
+    .ach-card h3 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.35rem; font-weight: 700;
+      line-height: 1.4; margin-bottom: .6rem;
+    }
+    .ach-card p { font-size: 1rem; line-height: 1.75; color: var(--muted); }
+
+    /* ── MC EVENTS ── */
+    #events { background: var(--ink); color: var(--paper); }
+    #events .section-tag { color: var(--gold); }
+    #events h2 { color: var(--paper); }
+
+    .events-list { margin-top: 3rem; display: flex; flex-direction: column; }
+
+    .event-row {
+      display: grid; grid-template-columns: 3rem 1fr auto;
+      gap: 1.5rem; align-items: start;
+      padding: 1.6rem 0;
+      border-top: 1px solid #2a2820;
+      transition: border-color .2s;
+    }
+    .event-row:last-child { border-bottom: 1px solid #2a2820; }
+    .event-row:hover { border-top-color: var(--gold); }
+
+    .event-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: .9rem; color: var(--gold); padding-top: .15rem;
+    }
+    .event-title { font-size: .95rem; line-height: 1.5; }
+    .event-title strong { font-weight: 500; }
+    .event-meta {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: #5a5448; white-space: nowrap; padding-top: .2rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--paper); }
+
+    .skills-wrap { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 2.5rem 5rem; }
+
+    .skill-block h4 {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .tag {
+      padding: .7rem 1.5rem;
+      border: 1px solid var(--rule);
+      font-size: 1rem; border-radius: 2px;
+      color: #4a4538;
+      transition: all .2s;
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); background: var(--cream); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--gold);
+      color: var(--ink);
+      text-align: center;
+      padding: 8rem 6vw;
+    }
+    #contact .section-tag { color: #5a3e00; }
+    #contact h2 { color: var(--ink); margin-bottom: 2rem; }
+    #contact p { font-size: 1rem; line-height: 1.8; max-width: 480px; margin: 0 auto 2.5rem; color: #4a3800; }
+
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .cta-btn {
+      display: inline-block;
+      padding: .85rem 2.2rem;
+      border: 2px solid var(--ink);
+      font-size: .8rem; letter-spacing: .15em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink);
+      transition: all .25s;
+    }
+    .cta-btn:hover { background: var(--ink); color: var(--gold); }
+    .cta-btn.filled { background: var(--ink); color: var(--gold); }
+    .cta-btn.filled:hover { background: transparent; color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: #5a5448;
+      padding: 2rem 6vw;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes expandX {
+      from { transform: scaleX(0); transform-origin: left; }
+      to   { transform: scaleX(1); transform-origin: left; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.8rem; flex-wrap: wrap; }
+      .event-row { grid-template-columns: 2rem 1fr; }
+      .event-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════ -->
+<header>
+  <nav class="nav">
+    <span>NHD &mdash; 2025</span>
+    <div class="nav-links">
+      <a href="#about">Giới thiệu</a>
+      <a href="#achievements">Thành tựu</a>
+      <a href="#events">Sự kiện</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <p class="hero-label">MC · Sinh viên · Đại sứ truyền thông</p>
+    <h1>Nguyễn<br /><em>Hoàng</em><br />Dũng</h1>
+    <p class="hero-sub">
+      Sinh viên Kinh doanh Quốc tế tại Đại học Ngoại Thương · MC song ngữ chuyên nghiệp · 
+      Người kết nối cộng đồng và truyền cảm hứng qua ngôn ngữ.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8.0</div>
+        <div class="stat-label">IELTS</div>
+      </div>
+      <div>
+        <div class="stat-num">3.62</div>
+        <div class="stat-label">GPA</div>
+      </div>
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Sự kiện lớn</div>
+      </div>
+      <div>
+        <div class="stat-num">2×</div>
+        <div class="stat-label">Giải thưởng</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span>Foreign Trade University · Hà Nội</span>
+    <span class="scroll-hint"><span class="scroll-line"></span> Cuộn để khám phá</span>
+  </div>
+</header>
+
+<hr class="rule" />
+
+<!-- ══ ABOUT ══════════════════════════════════════ -->
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-tag">Giới thiệu</p>
+    <h2>Con người<br />đa chiều</h2>
+    <p>
+      Hoàng Dũng là sinh viên chuyên ngành Kinh doanh Quốc tế tại Trường Đại học Ngoại Thương – 
+      một trong những cơ sở đào tạo kinh tế hàng đầu Việt Nam.
+    </p>
+    <p>
+      Không chỉ xuất sắc về học thuật với IELTS 8.0 và GPA 3.62, Dũng còn là một MC song ngữ 
+      chuyên nghiệp, nhà lãnh đạo cộng đồng, và vận động viên cầu lông tài năng – người tin 
+      rằng sự phát triển toàn diện là chìa khóa tạo ra giá trị thực sự.
+    </p>
+    <p>
+      Hiện tại, Dũng đang ứng tuyển vị trí <strong>Đại sứ Truyền thông VOICE UP 2025</strong>, 
+      mang theo khát vọng lan toả những giá trị tích cực tới cộng đồng sinh viên Việt Nam.
+    </p>
+  </div>
+
+  <div class="info-grid reveal">
+    <div class="info-item">
+      <span>Trường</span>
+      <span>Đại học Ngoại Thương Hà Nội</span>
+    </div>
+    <div class="info-item">
+      <span>Chuyên ngành</span>
+      <span>Kinh doanh Quốc tế</span>
+    </div>
+    <div class="info-item">
+      <span>Điện thoại</span>
+      <span><a href="tel:0869281758">0869 281 758</a></span>
+    </div>
+    <div class="info-item">
+      <span>Email</span>
+      <span><a href="mailto:dungnguyenhoang1106@gmail.com">dungnguyenhoang1106@gmail.com</a></span>
+    </div>
+    <div class="info-item">
+      <span>CV đầy đủ</span>
+      <span><a href="https://www.canva.com/design/DAHKydbd79I/WBI_A2gha2_69yiI3W7DcQ/edit" target="_blank" rel="noopener">Xem trên Canva →</a></span>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ══ ACHIEVEMENTS ══════════════════════════════ -->
+<section id="achievements">
+  <p class="section-tag reveal">Thành tựu</p>
+  <h2 class="reveal">Những dấu mốc<br /><em>đáng tự hào</em></h2>
+
+  <div class="ach-grid">
+
+    <div class="ach-card reveal" data-num="01">
+      <div class="ach-tag">Học thuật</div>
+      <h3>IELTS 8.0 · GPA 3.62</h3>
+      <p>Thành tích học tập xuất sắc tại Đại học Ngoại Thương, kết hợp trình độ tiếng Anh học thuật đẳng cấp quốc tế.</p>
+    </div>
+
+    <div class="ach-card reveal" data-num="02">
+      <div class="ach-tag">Cuộc thi MC</div>
+      <h3>Quý Quân – MC ON THE MIC 2026</h3>
+      <p>Tổ chức tại Đại học Bách Khoa Hà Nội – một trong những cuộc thi MC uy tín dành cho sinh viên.</p>
+    </div>
+
+    <div class="ach-card reveal" data-num="03">
+      <div class="ach-tag">Thể thao · Giải Nhất</div>
+      <h3>Hội khỏe Phù Đổng – TP Hạ Long 2024</h3>
+      <p>Giải Nhất môn Cầu Lông – khẳng định tài năng thể thao bên cạnh những thành tựu học thuật và truyền thông.</p>
+    </div>
+
+    <div class="ach-card reveal" data-num="04">
+      <div class="ach-tag">Thể thao · Giải Ba</div>
+      <h3>Cầu lông Thanh thiếu niên Tỉnh Quảng Ninh 2024</h3>
+      <p>Giải Ba cuộc thi cầu lông cấp tỉnh, thể hiện phong độ ổn định và năng lực thi đấu chuyên nghiệp.</p>
+    </div>
+
+    <div class="ach-card reveal" data-num="05">
+      <div class="ach-tag">Lãnh đạo</div>
+      <h3>Founder – CLB Cầu Lông Chuyên Hạ Long (CBC CHL)</h3>
+      <p>Sáng lập và xây dựng cộng đồng thể thao tại Hạ Long, kết nối những người yêu cầu lông ở mọi lứa tuổi.</p>
+    </div>
+
+    <div class="ach-card reveal" data-num="06">
+      <div class="ach-tag">Thực tập</div>
+      <h3>Thực tập sinh tại Neshub – Đối tác VTV</h3>
+      <p>Part-time tại công ty TNHH Neshub – đơn vị chính thức đồng tổ chức chương trình "Moneyverse – Vũ trụ đồng tiền" cùng VTV (from 2025).</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ══ MC EVENTS ══════════════════════════════════ -->
+<section id="events">
+  <p class="section-tag reveal">Kinh nghiệm MC</p>
+  <h2 class="reveal">Trên sân khấu</h2>
+
+  <div class="events-list reveal">
+
+    <div class="event-row">
+      <span class="event-num">01</span>
+      <div class="event-title">
+        <strong>MC song ngữ – IELTS DAY 2025</strong><br />
+        Tổ chức bởi Trung tâm ngoại ngữ PISA & British Council tại Quảng Ninh
+      </div>
+      <span class="event-meta">2025 · Song ngữ</span>
+    </div>
+
+    <div class="event-row">
+      <span class="event-num">02</span>
+      <div class="event-title">
+        <strong>MC Tiếng Anh – Activation Day FTU63</strong><br />
+        Viện Kinh tế &amp; Kinh doanh Quốc tế, Đại học Ngoại Thương
+      </div>
+      <span class="event-meta">2025 · Tiếng Anh</span>
+    </div>
+
+    <div class="event-row">
+      <span class="event-num">03</span>
+      <div class="event-title">
+        <strong>MC song ngữ – Your World Competition Awarding Ceremony 2024–2025</strong><br />
+        Outstanding Cambridge Learners Awards – British Council Việt Nam
+      </div>
+      <span class="event-meta">2025 · Song ngữ</span>
+    </div>
+
+    <div class="event-row">
+      <span class="event-num">04</span>
+      <div class="event-title">
+        <strong>Ban Tổ chức – Ngày hội Tuyển sinh 2025 "Con đường ra biển lớn"</strong><br />
+        Đại học Ngoại Thương &amp; Đại học Bách Khoa – CLB FTU Forum
+      </div>
+      <span class="event-meta">2025 · Tổ chức</span>
+    </div>
+
+    <div class="event-row">
+      <span class="event-num">05</span>
+      <div class="event-title">
+        <strong>Thành viên Ban MC – CLB MC &amp; Thời Trang MFC FTU</strong><br />
+        MC tại nhiều sự kiện Grand Opening và hoạt động cộng đồng
+      </div>
+      <span class="event-meta">Ongoing · MC</span>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ══ SKILLS ══════════════════════════════════════ -->
+<section id="skills">
+  <p class="section-tag reveal">Kỹ năng</p>
+  <h2 class="reveal">Năng lực<br />cốt lõi</h2>
+
+  <div class="skills-wrap reveal">
+    <div class="skill-block">
+      <h4>Ngôn ngữ</h4>
+      <div class="skill-tags">
+        <span class="tag">Tiếng Anh (IELTS 8.0)</span>
+        <span class="tag">Tiếng Việt (bản ngữ)</span>
+        <span class="tag">MC song ngữ</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h4>Truyền thông & Sự kiện</h4>
+      <div class="skill-tags">
+        <span class="tag">Dẫn chương trình</span>
+        <span class="tag">Tổ chức sự kiện</span>
+        <span class="tag">Public Speaking</span>
+        <span class="tag">Brand Ambassador</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h4>Lãnh đạo & Cộng đồng</h4>
+      <div class="skill-tags">
+        <span class="tag">Sáng lập CLB</span>
+        <span class="tag">Team Building</span>
+        <span class="tag">Quản lý dự án</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h4>Chuyên môn</h4>
+      <div class="skill-tags">
+        <span class="tag">Kinh doanh Quốc tế</span>
+        <span class="tag">Tài chính – Đầu tư</span>
+        <span class="tag">Cầu lông chuyên nghiệp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══════════════════════════════════════ -->
+<section id="contact">
+  <p class="section-tag reveal">Liên hệ</p>
+  <h2 class="reveal">Hãy kết nối<br />cùng nhau</h2>
+  <p class="reveal">
+    Bạn đang tìm kiếm một MC song ngữ chuyên nghiệp, đại sứ truyền thông, hoặc đơn giản 
+    muốn kết nối? Dũng luôn sẵn sàng lắng nghe và hợp tác.
+  </p>
+  <div class="contact-links reveal">
+    <a class="cta-btn filled" href="mailto:dungnguyenhoang1106@gmail.com">Gửi Email</a>
+    <a class="cta-btn" href="tel:0869281758">0869 281 758</a>
+    <a class="cta-btn" href="https://www.canva.com/design/DAHKydbd79I/WBI_A2gha2_69yiI3W7DcQ/edit" target="_blank" rel="noopener">Xem CV</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <span>© 2025 Nguyễn Hoàng Dũng</span>
+  <span>FTU · Hà Nội · Việt Nam</span>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
